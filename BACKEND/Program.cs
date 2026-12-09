@@ -50,9 +50,17 @@ Builder.Services.AddRateLimiter(options =>
     });
 });
 
+Builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod().AllowCredentials(); 
+    });
+});
+
 var App = Builder.Build();
 
-
+App.UseCors("AllowFrontend");
 App.UseRouting();
 App.UseRateLimiter();
 App.UseAuthentication();

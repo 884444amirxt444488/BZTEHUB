@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 
 [ApiController]
-[Route("")]
+[Route("api/")]
 
 public class TotlaDataController : ControllerBase
 {

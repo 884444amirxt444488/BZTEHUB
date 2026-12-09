@@ -1,0 +1,12 @@
+@media (max-width: 600px) {
+    [data-sonner-toaster] {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: calc(100% - 32px) !important;
+    }
+
+    [data-sonner-toast] {
+        width: 100% !important;
+    }
+}

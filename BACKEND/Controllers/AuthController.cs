@@ -49,12 +49,17 @@ public class AuthController : ControllerBase
         }
         catch (AppError ApE)
         {
-            return StatusCode(ApE.StatusCode, ApE.Message);
+            return StatusCode(ApE.StatusCode, new
+            {
+                Message = ApE.Message
+            });
         }
         catch (Exception Err)
         {
             Console.WriteLine($"Error to signup: {Err}");
-            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+            return StatusCode(500, new {
+                Message = "مشکل از طرف سرور دریافت شد. بعدا دوباره امتحان کنید"
+            });
         }
     }
 
@@ -87,12 +92,16 @@ public class AuthController : ControllerBase
         }
         catch (AppError ApE)
         {
-            return StatusCode(ApE.StatusCode, ApE.Message);
+            return StatusCode(ApE.StatusCode, new {
+                Message = ApE.Message
+            });
         }
         catch (Exception Err)
         {
             Console.WriteLine($"Error to login: {Err}");
-            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+            return StatusCode(500, new {
+                Message = "مشکل از طرف سرور دریافت شد. بعدا دوباره امتحان کنید"
+            });
         }
     }
     [HttpPost("RefreshToken/Logout")]
@@ -119,12 +128,16 @@ public class AuthController : ControllerBase
         }
         catch (AppError ApE)
         {
-            return StatusCode(ApE.StatusCode, ApE.Message);
+            return StatusCode(ApE.StatusCode, new {
+                Message = ApE.Message
+            });
         }
         catch (Exception Err)
         {
             Console.WriteLine($"Error to logout: {Err}");
-            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+            return StatusCode(500, new {
+                Message = "مشکل از طرف سرور دریافت شد. بعدا دوباره امتحان کنید"
+            });
         }
     } 
 
@@ -149,12 +162,16 @@ public class AuthController : ControllerBase
         }
         catch (AppError ApE)
         {
-            return StatusCode(ApE.StatusCode, ApE.Message);
+            return StatusCode(ApE.StatusCode, new {
+                Message = ApE.Message
+            });
         }
         catch (Exception Err)
         {
             Console.WriteLine($"Error to get profile: {Err}");
-            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+            return StatusCode(500, new {
+                Message = "مشکل از طرف سرور دریافت شد. بعدا دوباره امتحان کنید"
+            });
         }
     } 
 
@@ -178,12 +195,16 @@ public class AuthController : ControllerBase
         }
         catch (AppError ApE)
         {
-            return StatusCode(ApE.StatusCode, ApE.Message);
+            return StatusCode(ApE.StatusCode, new {
+                Message = ApE.Message
+            });
         }
         catch (Exception Err)
         {
             Console.WriteLine($"Error to edit email: {Err}");
-            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+            return StatusCode(500, new {
+                Message = "مشکل از طرف سرور دریافت شد. بعدا دوباره امتحان کنید"
+            });
         }
     } 
 
@@ -218,12 +239,16 @@ public class AuthController : ControllerBase
         }
         catch (AppError ApE)
         {
-            return StatusCode(ApE.StatusCode, ApE.Message);
+            return StatusCode(ApE.StatusCode, new {
+                Message = ApE.Message
+            });
         }
         catch (Exception Err)
         {
             Console.WriteLine($"Error to edit password: {Err}");
-            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+            return StatusCode(500, new {
+                Message = "مشکل از طرف سرور دریافت شد. بعدا دوباره امتحان کنید"
+            });
         }
     } 
 
@@ -258,12 +283,16 @@ public class AuthController : ControllerBase
         }
         catch (AppError ApE)
         {
-            return StatusCode(ApE.StatusCode, ApE.Message);
+            return StatusCode(ApE.StatusCode, new {
+                Message = ApE.Message
+            });
         }
         catch (Exception Err)
         {
             Console.WriteLine($"Error to refreshtoken: {Err}");
-            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+            return StatusCode(500, new {
+                Message = "مشکل از طرف سرور دریافت شد. بعدا دوباره امتحان کنید"
+            });
         }
     } 
 }

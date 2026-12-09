@@ -2,6 +2,7 @@
 namespace BZTEHUB.Backend.Dtos;
 
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.CompilerServices;
 
 public class CurriculumnDto
 {
@@ -9,10 +10,13 @@ public class CurriculumnDto
     [StringLength(20, MinimumLength =3, ErrorMessage ="درس باید بین 3 و 20 کاراکتر باشد")]
     public string lession_name {get; set;} = string.Empty;
     [Required(ErrorMessage ="روز کلاس ضروری است")]
-    [Range(0, 6, ErrorMessage ="روز کلاس باید روز هفته باشد")]
-    public int day_of_class {get; set;} = 0;
+    [RegularExpression("^(شنبه|یکشنبه|دوشنبه|سه شنبه|چهارشنبه|پنجشنبه|جمعه)$", ErrorMessage ="روز کلاس باید روز هفته باشد")]
+    public string day_of_class {get; set;} = "شنبه";
+    [Required(ErrorMessage ="زوج یا فرد بودن ضروری است")]
+    [RegularExpression("^(زوج|فرد)$", ErrorMessage ="نوع هفته باید زوج یا فرد باشد")]
+    public string week_type  {get; set;} = "زوج";
     [Required(ErrorMessage ="زمان شروع کلاس ضروری است")]
-    public TimeOnly start_class {get; set;} = TimeOnly.MinValue;
+    public string start_class {get; set;} = string.Empty;
     [Required(ErrorMessage ="شماره ی کلاس ضروری است")]
     [Range(1, 1000, ErrorMessage ="شماره ی کلاس می تواند بین 1 تا 1000 باشد")]
     public int class_loc {get; set;} = 0;
@@ -27,9 +31,10 @@ public class CurriculumnResultDto
 {
     public long Id {get; set;} = 0;
     public string lession_name {get; set;} = string.Empty;
-    public int day_of_class {get; set;} = 0;
-    public TimeOnly start_class {get; set;} = TimeOnly.MinValue;
-    public TimeOnly finish_class {get; set;} = TimeOnly.MinValue;
+    public string day_of_class {get; set;} = string.Empty;
+    public string week_type {get; set;} = string.Empty;
+    public string start_class {get; set;} = string.Empty;
+    public string finish_class {get; set;} = string.Empty;
     public int class_loc {get; set;} = 0;
 }
 
@@ -47,9 +52,11 @@ public class CurriculumnEditDto : IValidatableObject
     public long Id {get; set;} = 0;
     [StringLength(20, MinimumLength =3, ErrorMessage ="اسم درس باید بین 3و 20 کاراکتر باشد")]
     public string? lession_name {get; set;} = string.Empty;
-    [Range(0, 6, ErrorMessage ="روز کلاس باید روز هفته باشد")]
-    public int? day_of_class {get; set;} = null;
-    public TimeOnly? start_class {get; set;} = null;
+    [RegularExpression("^(شنبه|یکشنبه|دوشنبه|سه شنبه|چهارشنبه|پنجشنبه|جمعه)$", ErrorMessage ="روز کلاس باید روز هفته باشد")]
+    public string? day_of_class {get; set;} = null;
+    [RegularExpression("^(زوج|فرد)$", ErrorMessage ="نوع هفته باید زوج یا فرد باشد")]
+    public string? week_type  {get; set;} = null;
+    public string? start_class {get; set;} = null;
     [Range(1, 1000, ErrorMessage ="شماره ی کلاس می تواند بین 1 تا 1000 باشد")]
     public int? class_loc {get; set;} = null;
 

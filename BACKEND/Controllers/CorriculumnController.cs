@@ -45,7 +45,7 @@ public class CurriculumnController : ControllerBase
         }
     }
     [Authorize]
-    [HttpPost("DeleteOneCurriculumn")]
+    [HttpDelete("DeleteOneCurriculumn")]
     public async Task<IActionResult> DeleteOneUserCurriculumn([FromQuery] CurriculumnDeleteDto  curriculumnDeleteDto)
     {
         if (!int.TryParse(User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value, out int UserId))
@@ -71,7 +71,7 @@ public class CurriculumnController : ControllerBase
         }
     }
     [Authorize]
-    [HttpPost("DeleteAllCurriculumn")]
+    [HttpDelete("DeleteAllCurriculumn")]
     public async Task<IActionResult> DeleteAllUserCurriculumn()
     {
         if (!int.TryParse(User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value, out int UserId))
@@ -97,7 +97,7 @@ public class CurriculumnController : ControllerBase
         }
     }
     [Authorize]
-    [HttpPost("EditCurriculumn")]
+    [HttpPatch("EditCurriculumn")]
     public async Task<IActionResult> EditUserCurriculumn([FromBody] CurriculumnEditDto  curriculumnDeleteDto)
     {
         if (!int.TryParse(User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value, out int UserId))
@@ -123,7 +123,7 @@ public class CurriculumnController : ControllerBase
         }
     }
     [Authorize]
-    [HttpPost("GetUserCurriculumn")]
+    [HttpGet("GetUserCurriculumn")]
     public async Task<IActionResult> GetUserCurriculumn()
     {
         if (!int.TryParse(User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value, out int UserId))
@@ -137,6 +137,32 @@ public class CurriculumnController : ControllerBase
             {
                 Message = "ارسال شد",
                 Items = Result 
+            });
+        }
+        catch (AppError ApE)
+        {
+            return StatusCode(ApE.StatusCode, ApE.Message);
+        }
+        catch (Exception Err)
+        {
+            Console.WriteLine($"Error to delete curriculumn: {Err}");
+            return StatusCode(500, "اررور از طرف سرور دریافت شد. بعدا دوباره امتحان کنید");
+        }
+    }
+    [Authorize]
+    [HttpPost("AddCurriculumnAfterFirstAdd")]
+    public async Task<IActionResult> AddAfterFirstAdd([FromBody] CurriculumnDto curriculumnDto)
+    {
+        if (!int.TryParse(User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value, out int UserId))
+        {
+            return Unauthorized("ورود نکرده اید. ابتدا ورود کنید");
+        }
+        try
+        {
+            bool Result = await curriculumn.AddAfterAddFirstCurriculumn(UserId, curriculumnDto);
+            return Ok(new
+            {
+                Message = "با موفقیت افزوده شد"
             });
         }
         catch (AppError ApE)

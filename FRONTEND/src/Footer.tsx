@@ -1,11 +1,15 @@
 
-import { GraduationCap } from "lucide-react"
-import { SiGithub, SiTelegram, SiGmail  } from "react-icons/si";
+import { GraduationCap, Phone } from "lucide-react"
+import { SiGithub  } from "react-icons/si";
+import { useNavigate } from "react-router-dom";
 
 
 
 
 export default function Footer() {
+
+    const navigate = useNavigate()
+
     return (
         <div className="totla_footer" dir="rtl">
             <div className="total_footer_s_header">
@@ -13,16 +17,15 @@ export default function Footer() {
                     <GraduationCap size={40} />
                     <h2>BZTEHUB</h2>
                 </div>
-                <div className="identity_icons">
+                <div className="identity_icons" onClick={() => {
+                    navigate("/call_us")
+                }}>
                     <SiGithub className="identity_icon" style={{
                         color: "black"
-                    }} size={40} />
-                    <SiTelegram style={{
-                        color: "blue"
-                    }} className="identity_icon" size={40} />
-                    <SiGmail style={{
-                        color: "red"
-                    }} className="identity_icon" size={40} />
+                    }} size={35} />
+                    <Phone style={{
+                        color: "darkred"
+                    }} className="identity_icon" size={35} />
                 </div>
             </div>
             <h4 className="footer_t">سامانه جامع اطلاعات دانشگاهی؛ دسترسی آسان‌تر به اطلاعات و منابع آموزشی دانشگاه</h4>

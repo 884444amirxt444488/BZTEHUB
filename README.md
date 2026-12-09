@@ -149,9 +149,9 @@ CREATE TABLE curriculum (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     userid BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     lesson_name VARCHAR(100) NOT NULL,
-    day_of_class SMALLINT NOT NULL
-        CHECK (day_of_class BETWEEN 0 AND 6),
-    start_class TIME NOT NULL,
+    day_of_class VARCHAR(100) NOT NULL,
+	day_type VARCHAR(50) NOT NULL DEFAULT 'زوج',
+    start_class VARCHAR(10) NOT NULL,
     class_loc SMALLINT DEFAULT 600,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
