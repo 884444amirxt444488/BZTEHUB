@@ -34,11 +34,18 @@ public class Curriculumn
             item.week_type,
             item.start_class
         }).Any(group => group.Count() > 1);
+        
 
         if (IsDoubleTypeWeek)
         {
             throw new AppError(400, "تداخل در برنامه زمانی وجود دارد");
         }
+
+        var IsHaveTad = curriculumns.curriculumnDtos.GroupBy(item => new 
+        {
+            item.day_of_class,
+            item.start_class
+        }).Any(group => group.Any(a => a.week_type == "کامل") && group.Any(b => b.week_type == "زوج" || b.week_type == "فرد"));
 
         await using NpgsqlConnection connection = db.CreateDataBaseConnection();
 
@@ -306,8 +313,6 @@ public class Curriculumn
             Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
-        Console.WriteLine(JsonSerializer.Serialize(CRE, options));
-
 
         await using NpgsqlConnection connection = db.CreateDataBaseConnection();
 
@@ -355,7 +360,7 @@ public class Curriculumn
             string NewStartClass = string.IsNullOrWhiteSpace(CRE.start_class) ? start_class : CRE.start_class;
             string NewWeekType = string.IsNullOrWhiteSpace(CRE.week_type) ? week_type : CRE.week_type;
 
-            await using (NpgsqlCommand command = new NpgsqlCommand("SELECT 1 FROM curriculum WHERE userid = @userid AND id != @id AND day_of_class = @day AND start_class = @start AND day_type = @week LIMIT 1", connection, transaction))
+            await using (NpgsqlCommand command = new NpgsqlCommand("SELECT 1 FROM curriculum WHERE userid = @userid AND id != @id AND day_of_class = @day AND start_class = @start AND (day_type = @week OR day_type = 'کامل' OR @week = 'کامل') LIMIT 1", connection, transaction))
             {
                 command.Parameters.AddWithValue("userid", UserId);
                 command.Parameters.AddWithValue("id", CRE.Id);
@@ -425,7 +430,7 @@ public class Curriculumn
 
         List<CurriculumnResultDto> CRR = new();
 
-        await using (NpgsqlCommand command1 = new NpgsqlCommand("SELECT id, lesson_name, day_type, day_of_class, start_class, class_loc FROM curriculum WHERE userid = @userid ORDER BY day_of_class, start_class", connection))
+        await using (NpgsqlCommand command1 = new NpgsqlCommand("SELECT id, lesson_name, day_type, day_of_class, start_class, class_loc FROM curriculum WHERE userid = @userid ORDER BY CASE day_of_class WHEN 'شنبه' THEN 1 WHEN 'یکشنبه' THEN 2 WHEN 'دوشنبه' THEN 3 WHEN 'سه‌شنبه' THEN 4 WHEN 'چهارشنبه' THEN 5 WHEN 'پنجشنبه' THEN 6 WHEN 'جمعه' THEN 7 ELSE 8 END, start_class::INTEGER", connection))
         {
             command1.Parameters.AddWithValue("userid", UserId);
 
@@ -473,7 +478,7 @@ public class Curriculumn
             }
 
 
-            await using (NpgsqlCommand command2 = new NpgsqlCommand("SELECT 1 FROM curriculum WHERE userid = @userid AND day_of_class = @dayofclass AND start_class = @sart_class AND day_type = @weektype", connection, transaction))
+            await using (NpgsqlCommand command2 = new NpgsqlCommand("SELECT 1 FROM curriculum WHERE userid = @userid AND day_of_class = @dayofclass AND start_class = @sart_class AND (day_type = @weektype OR day_type = 'کامل' OR @weektype = 'کامل') LIMIT 1", connection, transaction))
             {
                 command2.Parameters.AddWithValue("userid", UserId);
                 command2.Parameters.AddWithValue("dayofclass", curriculumnDto.day_of_class);

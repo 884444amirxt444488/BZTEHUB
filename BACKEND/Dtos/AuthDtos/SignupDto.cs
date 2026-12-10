@@ -10,6 +10,7 @@ public class SignupDto
     [Required(ErrorMessage ="ایمیل ضروری است")]
     [StringLength(60, MinimumLength =4, ErrorMessage ="ایمیل باید بین 4 یا 60 کاراکتر باشد")]
     [EmailAddress(ErrorMessage ="شکل ایمیل نامعتبر است")]
+    [RegularExpression(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", ErrorMessage = "ایمیل باید دارای دامنه معتبر باشد")]
     public string Email
     {
         get => _email;

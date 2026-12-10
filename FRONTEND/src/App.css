@@ -345,7 +345,7 @@ body {
 }
 
 
-
+scene
 .MakeNone {
   width: 0;
   transition: all 0.4s ease;
@@ -738,14 +738,12 @@ body {
   align-items: center;
   width: 100%;
   height: 300px;
-
   perspective: 1000px;
   perspective-origin: 50% 35%;
 
-  margin: 100px 0 0 0;
+  margin: 150px 0 100px 0;
 
 }
-
 .cube {
   width: 80%;
   min-width: 200px;
@@ -756,10 +754,11 @@ body {
   transition: all 0.5s ease;
   
   padding: 20px;
-
+  pointer-events: none;
 }
 
 .face {
+  pointer-events: auto;
   position: absolute;
   width: 80%;
   min-width: 200px;
@@ -783,6 +782,7 @@ body {
 }
 .face-three {
   transform: translateX(-50%) rotateY(240deg) translateZ(92.4px);
+
 }
 
 .edit-in {

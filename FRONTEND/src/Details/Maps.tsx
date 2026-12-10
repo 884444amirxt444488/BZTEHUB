@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import d from "../assets/Logo2.png"
+import d from "../assets/Towers.jpeg"
 
 export default function Maps() {
 

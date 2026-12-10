@@ -33,8 +33,8 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
 
     const [lession_name, setLession_name] = useState("")
     const [start_class, setStart_class] = useState("")
-    const [week_type, setWeekType] = useState("زوج")
-    const [class_loc, setClass_loc] = useState(300)
+    const [week_type, setWeekType] = useState("کامل")
+    const [class_loc, setClass_loc] = useState(600)
 
 
 
@@ -74,7 +74,7 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
             }
 
             const isDataExists = query.getQueryData<CurriculumnType[]>(["user_curriculumn"])?.some((item) => (
-                item.day_of_class === data.day_of_class && item.start_class === data.start_class && item.week_type === data.week_type
+                item.day_of_class === data.day_of_class && item.start_class === data.start_class && (item.week_type === data.week_type || item.week_type === "کامل" || data.week_type === "کامل")
             ))
 
             const IsMoreThanFive =  query.getQueryData<CurriculumnType[]>(["user_curriculumn"])?.filter((item) => (
@@ -133,6 +133,7 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
                         lession_name: data.lession_name ?? item.lession_name,
                         day_of_class: data.day_of_class ?? item.day_of_class,
                         start_class: data.start_class ?? item.start_class,
+                        week_type: data.week_type ?? item.week_type,
                         class_loc: data.class_loc ?? item.class_loc
                     }
                     : item
@@ -141,7 +142,7 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
         },
         onMutate: (data) => {
             const isDataExists = query.getQueryData<CurriculumnType[]>(["user_curriculumn"])?.some((item) => (
-                item.id !== data.id && item.day_of_class === data.day_of_class && item.start_class === data.start_class && item.week_type === data.week_type
+                item.id !== data.id && item.day_of_class === data.day_of_class && item.start_class === data.start_class && (item.week_type === data.week_type || item.week_type === "کامل" || data.week_type === "کامل")
             ))
             if (isDataExists) {
                 throw new Error("در این زمان درس وجود دارد")
@@ -187,9 +188,8 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
                 if (count > 5) {
                     throw new Error("در یک روز نمی توان بیشتر از پنج کلاس داشت")
                 }
+
             }
-
-
         },
         onSuccess: (data) => {
             toast.success(data.message)
@@ -252,6 +252,11 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
                             <input type="text" placeholder="مکان کلاس" className="add_curriculumn_in" maxLength={3} value={class_loc} onChange={(e) => setClass_loc(Number(e.target.value))} />
                         </div>
                         <div className="curriculumn_box">
+                            <label>
+                                <input type="radio" name="number_type" checked={week_type === "کامل"} value={week_type} onChange={() => setWeekType("کامل")} />
+                                کامل
+                            </label>
+
                             <label>
                                 <input type="radio" name="number_type" checked={week_type === "زوج"} value={week_type} onChange={() => setWeekType("زوج")} />
                                 زوج

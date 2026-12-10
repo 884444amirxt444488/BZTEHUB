@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import Image2 from "./assets/Untitled.png"
+import Image2 from "./assets/GMap.png"
 import { Search ,MapPin, BookOpen, UserRound ,GraduationCap, CalendarDays, University, Lightbulb, X, Heart, ChevronUp, NotebookTabs, LogIn } from 'lucide-react'
 import { useNavigate, Link } from 'react-router-dom'
 

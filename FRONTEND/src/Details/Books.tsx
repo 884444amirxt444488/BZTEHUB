@@ -2,6 +2,7 @@ import { Search, SearchX } from "lucide-react"
 import api from "../Api/axion"
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import Loading from "../Loading"
 
 type LinksType = {
     id: number,
@@ -16,13 +17,28 @@ export default function Books() {
     const [links, setLinks] = useState<LinksType[]>([])
 
 
+
+    const [loading, setLoading] = useState(false)
+
+
     useEffect(() => {
+
         const getAllLinks = async() => { 
-            const allLinks = await api.get("source/links")
-            setLinks(allLinks.data?.sourcesLinks)
+            try {
+                const allLinks = await api.get("source/links")
+                setLinks(allLinks.data?.sourcesLinks)
+                setLoading(true)
+            }
+            catch {
+                setLoading(false)
+            }
+            finally {
+                setLoading(false)
+            }
         }
 
         getAllLinks()
+
     }, [])
 
     const [searchFilter, setSearchFilter] = useState("")
@@ -61,7 +77,11 @@ export default function Books() {
                     }}><SearchX /> چیزی یافت نشد</h3>
                 }
             </div>
-
+            {
+                loading && (
+                    <Loading />
+                )
+            }
 
         </>
     )

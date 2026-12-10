@@ -1,8 +1,8 @@
 
-import { Moon, Sun, Menu, X, Home, User, Info, Code2, GraduationCap, Phone, LogIn } from "lucide-react"
+import { Moon, Sun, Menu, X, Home, Info, Code2, GraduationCap, Phone, LogIn } from "lucide-react"
 import { Link } from "react-router-dom"
 
-import Image from "./assets/Logo4.png"
+import Image from "./assets/Logo.png"
 import Image2 from "./assets/BackMain2.png"
 
 import { useEffect, useRef, useState } from "react"

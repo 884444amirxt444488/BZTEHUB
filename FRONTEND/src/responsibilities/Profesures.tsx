@@ -2,8 +2,8 @@ import { useEffect, useState } from "react"
 import api from "../Api/axion"
 import { Link } from "react-router-dom"
 
-import Man from "../assets/man.png"
-import Women from "../assets/Women2.png"
+import Man from "../assets/manOstad.png"
+import Women from "../assets/womenOstad.png"
 import Loading from "../Loading"
 import { GraduationCap, Search } from "lucide-react"
 

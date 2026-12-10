@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import UserProgram from "./UserProgram";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import api from "../Api/axion";
-import { Check, LogOut, Pencil, Plus, X } from "lucide-react";
+import { Check, LogOut, Pencil, Plus, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
 import Loading from "../Loading";
@@ -21,6 +21,7 @@ type CurriculumnType = {
 
 
 export default function MainCurriculmn() {
+
 
     const WeekendDays = [
         {
@@ -49,7 +50,7 @@ export default function MainCurriculmn() {
     const [translate, setTranslate] = useState(0)
 
     const [dayOfClass, setDayOfClass] = useState("شنبه")
-    const [weektype, setWeekType] = useState("فرد")
+    const [weektype, setWeekType] = useState("کامل")
 
 
     const [edit, setEdit] = useState("")
@@ -65,6 +66,7 @@ export default function MainCurriculmn() {
 
 
     const [add, setAdd] = useState(false)
+
 
 
 
@@ -88,6 +90,7 @@ export default function MainCurriculmn() {
             return response.data.items
         }
     })
+
 
 
     const deleteOneCurriculumn = useMutation({
@@ -203,7 +206,7 @@ export default function MainCurriculmn() {
 
             
             if (previuslyCurriculumn?.some((item) => (
-                item.id !== data.id && (item.start_class === data.start_class && item.day_of_class === data.day_of_class && item.week_type === data.week_type) 
+                item.id !== data.id && (item.start_class === data.start_class && item.day_of_class === data.day_of_class && (item.week_type === data.week_type || item.week_type === "کامل" || data.week_type === "کامل")) 
             ))) {
                 throw new Error("در این زمان درس وجود دارد")
             }
@@ -267,7 +270,7 @@ export default function MainCurriculmn() {
             return response.data
         },
         onMutate: async(data) => {
-            const isFound = query.getQueryData<CurriculumnType[]>(["main_user_curriculumn"])?.some((item) => item.day_of_class === data.day_of_class && item.start_class === data.start_class && item.week_type === data.week_type) 
+            const isFound = query.getQueryData<CurriculumnType[]>(["main_user_curriculumn"])?.some((item) => item.day_of_class === data.day_of_class && item.start_class === data.start_class && (item.week_type === data.week_type || item.week_type === "کامل" || data.week_type === "کامل")) 
 
             if (isFound) {
                 throw new Error("در این زمان درس وجود دارد")
@@ -333,10 +336,15 @@ export default function MainCurriculmn() {
     })
 
 
+    const totalData = data?.filter((item) => (
+        item.day_of_class === dayOfClass
+    ))
 
-    const sortedList = [...(data ?? [])]?.sort(
-        (a, b) => Number(a.start_class) - Number(b.start_class)
-    )
+
+
+  
+
+   
 
 
 
@@ -367,16 +375,15 @@ export default function MainCurriculmn() {
         </div>
         <hr style={{width: "99%"}} />
         {
-            sortedList?.length === 0
+            data?.length === 0
             ? <div> 
                 <UserProgram dayOfClass={dayOfClass} setDayOfClass={setDayOfClass} />
             </div>
             : <div> 
                 <div className="total_added_curriculumn_list">
                 {
-                    sortedList?.map((item) => (
-                        dayOfClass === item.day_of_class
-                        ? <div key={item.id} className="added_curriculumn_list">
+                    totalData?.map((item) => (
+                        <div key={item.id} className="added_curriculumn_list">
                             <div className="deletes_edits_cr_btns">
                                 <button className="edit_cr_btn cr_btn" onClick={() => {
                                     item.id === edit
@@ -429,6 +436,10 @@ export default function MainCurriculmn() {
                                 item.id === edit
                                 ? <div className="curriculumn_box_Main">
                                     <label>
+                                        <input type="radio" checked={weektype === "کامل"} className="edit_curriculmn_in" value={weektype} onChange={() => setWeekType("کامل")}  />
+                                        کامل
+                                    </label>
+                                    <label>
                                         <input type="radio" checked={weektype === "زوج"} className="edit_curriculmn_in" value={weektype} onChange={() => setWeekType("زوج")}  />
                                         زوج
                                     </label>
@@ -446,8 +457,12 @@ export default function MainCurriculmn() {
                                 : <span style={{borderBottom: "2px solid #ff000000"}}>{item.class_loc}</span>
                             }
                         </div>
-                        : null
                     ))
+                }
+                {
+                    totalData?.length === 0
+                    ? <h3>شما در این روز کلاسی ندارید <Search className="search_filtered_ostads_lists" /> </h3>
+                    : null
                 }
                 {
                     add && (
@@ -485,6 +500,10 @@ export default function MainCurriculmn() {
                             <hr />
                             <div className="curriculumn_box_Main">
                                 <label>
+                                    <input type="radio" checked={weektype === "کامل"} className="edit_curriculmn_in" value={weektype} onChange={() => setWeekType("کامل")}  />
+                                        کامل
+                                </label>
+                                <label>
                                     <input type="radio" checked={weektype === "زوج"} className="edit_curriculmn_in" value={weektype} onChange={() => setWeekType("زوج")}  />
                                         زوج
                                 </label>
@@ -517,7 +536,7 @@ export default function MainCurriculmn() {
                     }}>
                         اضافه کردن
                     </button>
-                    <DownloadCurriculumnPDF data={sortedList} />
+                    <DownloadCurriculumnPDF data={data} />
                 </div> 
             </div>      
         }

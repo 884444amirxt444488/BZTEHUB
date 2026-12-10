@@ -54,18 +54,23 @@ Builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod().AllowCredentials(); 
+        policy.WithOrigins("https://gtvzcjwl-5173.euw.devtunnels.ms", "http://localhost:5173").AllowAnyHeader().AllowAnyMethod().AllowCredentials(); 
     });
 });
 
 var App = Builder.Build();
 
-App.UseCors("AllowFrontend");
-App.UseRouting();
-App.UseRateLimiter();
-App.UseAuthentication();
-App.UseAuthorization();
+App.MapGet("/", () => "Backend is running!");
 
+App.UseRouting();
+
+App.UseCors("AllowFrontend");
+
+App.UseRateLimiter();
+
+App.UseAuthentication();
+
+App.UseAuthorization();
 
 App.MapControllers();
 
