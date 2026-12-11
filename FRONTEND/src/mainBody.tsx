@@ -9,10 +9,15 @@ import { useNavigate, Link } from 'react-router-dom'
 export default function MainBody() {
 
 const AllLinks = [
-  { title: "درمورد ما", path: "about us" },
   { title: "احراز هویت", path: "Auth" },
+  { title: "خانه", path: "/" },
+  { title: "تماس با ما", path: "call_us" },
+  { title: "در مورد ما", path: "about us" },
+  { title: "اساتید", path: "teachers" },
+  { title: "جزوات", path: "books" },
+  { title: "نقشه ها", path: "maps" },
   { title: "برنامه درسی من", path: "my-program" },
-  { title: "تکنولوژی ها", path: "tecs" }
+  { title: "پروفایل", path: "profile" }
 ];
 
   const finalSearch  = (search : string) => {
@@ -71,8 +76,8 @@ const AllLinks = [
                   <div className={`${search ? "search_b" : "Nonable"} ${finalSearch(search).length === 0 ? "Nonable" : ""}`}>
                     {
                       finalSearch(search).map((item) => (
-                        <Link to={item.path} className='search_links'>{item.title}</Link>
-                      ))
+                        <Link key={item.path} to={item.path} className='search_links'>{item.title}</Link>
+                      )).slice(0, 4)
                     }
                   </div>
                 )
@@ -80,8 +85,8 @@ const AllLinks = [
                   <div className={`search_b ${searchIcon === false ? "" : "Nonable"}`}>
                     {
                       AllLinks.map((item) => (
-                        <Link to={item.path} className='search_links'>{item.title}</Link>
-                      ))
+                        <Link key={item.path} to={item.path} className='search_links'>{item.title}</Link>
+                      )).slice(0, 4)
                     }
                   </div>
                 )

@@ -13,194 +13,193 @@ public class Test
         List<UniversityMembersDto1> strings = new();
 
         strings.AddRange(new List<UniversityMembersDto1>
+{
+        new UniversityMembersDto1
         {
-            new UniversityMembersDto1
+            id = 1,
+            um_name = "سمن شیشه چی",
+            um_phone = "09034704466",
+            um_tel_id = "@Drshishechi",
+            um_bale_id = "@Drshishechi",
+            um_email = "Drshishechi@gmail.com",
+            um_sex = "Femail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "سمن شیشه چی",
-                um_phone = "09034704466",
-                um_tel_id = "@Drshishechi",
-                um_bale_id = null,
-                um_email = "",
-                um_sex = "Femail",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"   
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "استاد"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 6,
+            um_name = "حسین ساسانیان",
+            um_phone = "09123456786",
+            um_tel_id = "@hossein_sasanian",
+            um_bale_id = "@hossein_sasanian",
+            um_email = "hossein.sasanian@example.com",
+            um_sex = "Mail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "سید رخمان موسوی",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "MAIL",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "دانشیار"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 7,
+            um_name = "سارا حشمتیان",
+            um_phone = "09123456787",
+            um_tel_id = "@sara_heshemian",
+            um_bale_id = "sara@gmail.com",
+            um_email = "sara.heshemian@example.com",
+            um_sex = "Femail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "غلامرضا صفیعی",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "MAIL",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "استادیار"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 3,
+            um_name = "غلامرضا صفیعی",
+            um_phone = "09123456783",
+            um_tel_id = "@gholamreza_safiei",
+            um_bale_id = "@gholamreza.go.or.not",
+            um_email = "gholamreza.safiei@example.com",
+            um_sex = "Mail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "سید یاشار بنی هاشم",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "MAIL",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    },
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "مدیر پژوهش"
-                    }
-                }        
-            },
-            new UniversityMembersDto1
-            {
-                id = 1,
-                um_name = "جعفر عبدی بویینی",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "MAIL",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
-                {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "استادیار"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 10,
+            um_name = "ماعده عشرتی",
+            um_phone = "09123456790",
+            um_tel_id = "@maedeh_esharti",
+            um_bale_id = "@maedeh_esharti",
+            um_email = "maedeh.esharti@example.com",
+            um_sex = "Femail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "حسین ساسانیان",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "MAIL",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "دانشیار"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 4,
+            um_name = "سید یاشار بنی هاشم",
+            um_phone = "09123456784",
+            um_tel_id = "@yashar_bani",
+            um_bale_id = "@yashar_bani",
+            um_email = "yashar.bani@example.com",
+            um_sex = "Mail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "سارا حشمتیان",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "Femail",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "دانشیار"
+                },
+                new UniversityMembersRanksDto1
+                {
+                    um_member_id = 0,
+                    um_member_academic_rank = "مدیر پژوهش"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 5,
+            um_name = "جعفر عبدی بویینی",
+            um_phone = "09123456785",
+            um_tel_id = "@jafar_abdi",
+            um_bale_id = "@bueene.abd",
+            um_email = "jafar.abdi@example.com",
+            um_sex = "Mail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "زهرا امیرزاده",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "Femail",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "استادیار"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 8,
+            um_name = "زهرا امیرزاده",
+            um_phone = "09123456788",
+            um_tel_id = "@zahra_amirzadeh",
+            um_bale_id = "@zahra_amirzadeh",
+            um_email = "zahra.amirzadeh@example.com",
+            um_sex = "Femail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "کشتکار مزوجی",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "MAIL",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "دانشیار"
                 }
-            },
-            new UniversityMembersDto1
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 9,
+            um_name = "کشتکار مزوجی",
+            um_phone = "09123456789",
+            um_tel_id = "@keshtkar_mazouji",
+            um_bale_id = "@keshtkar_mazouji",
+            um_email = "keshtkar.mazouji@example.com",
+            um_sex = "Mail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
             {
-                id = 1,
-                um_name = "ماعده عشرتی",
-                um_phone = null,
-                um_tel_id = null,
-                um_bale_id = null,
-                um_email = null,
-                um_sex = "Femail",
-                um_academic_ranks = new List<UniversityMembersRanksDto1>
+                new UniversityMembersRanksDto1
                 {
-                    new UniversityMembersRanksDto1
-                    {
-                        um_member_id = 0,
-                        um_member_academic_rank = "استاد"
-                    }
+                    um_member_id = 0,
+                    um_member_academic_rank = "استادیار"
                 }
-            },
-        });
-
+            }
+        },
+        new UniversityMembersDto1
+        {
+            id = 2,
+            um_name = "سید رحمان موسوی",
+            um_phone = "09123456782",
+            um_tel_id = "@rahman_mousavi",
+            um_bale_id = "@rahman_mousavi",
+            um_email = "rahman.mousavi@example.com",
+            um_sex = "Mail",
+            um_academic_ranks = new List<UniversityMembersRanksDto1>
+            {
+                new UniversityMembersRanksDto1
+                {
+                    um_member_id = 0,
+                    um_member_academic_rank = "دانشیار"
+                }
+            }
+        }
+    });
 
         await using NpgsqlConnection connection = db.CreateDb();
         await connection.OpenAsync();

@@ -89,13 +89,13 @@ export default function Ostads() {
                             </h3>
                             <h3>بله: {
                                 item.um_bale_id
-                                ? <Link to={""} className="ostads_links">{item.um_bale_id}</Link>
+                                ? <Link to={""} className="ostads_links">{item.um_bale_id?.replace(/@/, "")}@</Link>
                                 : <span>...</span>    
                             }
                             </h3>
                             <h3>ایمیل: {
                                 item.um_email
-                                ? <Link to={""} className="ostads_links">{item.um_email}</Link>
+                                ? <Link to={""} className="ostads_links" style={{display: "block"}}>{item.um_email}</Link>
                                 : <span>...</span>        
                             }
                             </h3>

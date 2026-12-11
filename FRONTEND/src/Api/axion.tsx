@@ -1,6 +1,7 @@
 import axios from "axios";
 
 //https://gtvzcjwl-5198.euw.devtunnels.ms/api//
+//http://localhost:5198/api//
 
 const api = axios.create({
     baseURL: "http://localhost:5198/api",

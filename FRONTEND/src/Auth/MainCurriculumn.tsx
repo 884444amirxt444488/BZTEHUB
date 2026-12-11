@@ -119,7 +119,7 @@ export default function MainCurriculmn() {
                 queryKey: ["main_user_curriculumn"]
             })
         },
-        onError: (error, id, context) => {
+        onError: (error, _, context) => {
             if (context?.previuslyCurriculumn !== undefined) {
                 query.setQueryData(["main_user_curriculumn"], context.previuslyCurriculumn)
             }
@@ -168,7 +168,7 @@ export default function MainCurriculmn() {
                 queryKey: ["main_user_curriculumn"]
             })
         },
-        onError: (error, data, context) => {
+        onError: (error, _, context) => {
             if (context?.previuslyCurriculumn !== undefined) {
                 query.setQueryData(["main_user_curriculumn"], context.previuslyCurriculumn)
             }
@@ -238,7 +238,7 @@ export default function MainCurriculmn() {
             query.invalidateQueries({queryKey: ["main_user_curriculumn"]})
             setEdit("")
         },
-        onError: (error, data, context) => {
+        onError: (error, _, context) => {
             if (context?.previuslyCurriculumn !== undefined) {
                 query.setQueryData(["main_user_curriculumn"], context.previuslyCurriculumn)
             }
@@ -306,7 +306,7 @@ export default function MainCurriculmn() {
             })
             setAdd(false)
         },
-        onError: (error, data, context) => {
+        onError: (error, _, context) => {
             if (context?.previuslyCurriculumn) {
                 query.setQueryData(["main_user_curriculumn"], context.previuslyCurriculumn)
             }
@@ -536,7 +536,7 @@ export default function MainCurriculmn() {
                     }}>
                         اضافه کردن
                     </button>
-                    <DownloadCurriculumnPDF data={data} />
+                    <DownloadCurriculumnPDF data={data ?? []} />
                 </div> 
             </div>      
         }
