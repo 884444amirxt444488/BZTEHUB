@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import api from "../Api/axion";
 import Loading from "../Loading";
 import { toast } from "sonner";
@@ -40,6 +40,8 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
 
     const [isUserHaveCurriculumn, setIsUserHaveCurriculumn] = useState(false)
 
+    const editRef = useRef<HTMLDivElement>(null)
+
 
 
     const [isEdit, setIsEdit] = useState("")
@@ -54,6 +56,26 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
         initialData: [],
         staleTime: Infinity
     })
+
+
+
+    useEffect(() => {
+        const getRef = () => {
+            if (isEdit === "") {
+                return
+            }
+            const final = editRef?.current
+
+            if (!final) return
+
+            final.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            })
+        }
+
+        getRef()
+    }, [isEdit])
 
 
     const addOneCurriculumn = useMutation({
@@ -234,7 +256,7 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
             {isLoading && <Loading />}
             {
                 !isUserHaveCurriculumn && (
-                    <div className="addCurriculumn">
+                    <div className="addCurriculumn" ref={editRef}>
                         <div className="curriculumn_box">
                             <h3>نام:</h3>
                             <input type="text" placeholder="درس" className="add_curriculumn_in" value={lession_name} onChange={(e) => setLession_name(e.target.value)} />
@@ -292,7 +314,7 @@ export default function UserProgram({dayOfClass, setDayOfClass}: dayOfClassType)
                             }}>
                                 {
                                     isEdit !== ""
-                                    ? "ایدت"
+                                    ? "اپدیت"
                                     : "بعدی"
                                 }
                             </button>

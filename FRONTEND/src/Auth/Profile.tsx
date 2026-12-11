@@ -153,7 +153,7 @@ export default function Profile() {
     return (
         <>
             {
-                isLoading && <Loading />
+                (EditPass.isPending || Logout.isPending || EditEmail.isPending || isLoading) && <Loading />
             }
             <div className="explains">
                 <hr />

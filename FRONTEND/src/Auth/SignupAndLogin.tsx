@@ -81,6 +81,7 @@ export default function SignupAndLogin() {
             if (axios.isAxiosError(error)) {
                 const mainError = error.response?.data
 
+
                 if (mainError?.message) {
                     toast.error(error.response?.data?.message)
                 }
@@ -182,7 +183,7 @@ export default function SignupAndLogin() {
                 )
             }
             {
-                Signup.isPending && <Loading />
+                (Signup.isPending || Login.isPending) && <Loading />
             }
         </div>
 
